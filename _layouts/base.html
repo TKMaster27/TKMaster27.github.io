@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% assign site_name = "Tarique Mackay" %}
+    {% assign default_description = "Tarique Mackay is a software developer in Cape Town. Computer Science Honours at UCT, winner of the ET-GEO Hackathon 2026, and an intern at TerraClim." %}
+    {% if page.full_title %}{% assign page_title = page.full_title %}{% elsif page.title %}{% assign page_title = page.title | append: " · " | append: site_name %}{% else %}{% assign page_title = site_name %}{% endif %}
+    {% assign page_description = page.description | default: default_description %}
+    {% assign canonical = "https://tariquemackay.com" | append: page.url %}
+    <title>{{ page_title }}</title>
+    <meta name="description" content="{{ page_description }}">
+    <meta name="author" content="Tarique Mackay">
+    <link rel="canonical" href="{{ canonical }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site_name }}">
+    <meta property="og:title" content="{{ page_title }}">
+    <meta property="og:description" content="{{ page_description }}">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:image" content="https://tariquemackay.com/assets/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tarique Mackay, software developer. Winner of the ET-GEO Hackathon 2026.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tariquemackay.com/assets/og.png">
+
+    <meta name="color-scheme" content="light dark">
+    <script>
+        // Apply a saved theme before first paint. Light is the default.
+        try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+    </script>
+    <meta name="theme-color" content="#fbf7ee">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a href="/" class="brand">Tarique Mackay</a>
+            <nav aria-label="Primary">
+                <ul class="nav">
+                    <li><a href="/#about">About</a></li>
+                    <li><a href="/#experience">Experience</a></li>
+                    <li><a href="/#work">Work</a></li>
+                    <li><a href="/resume/">Résumé</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Use the dark theme">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </button>
+                <a href="mailto:tariquemackay@gmail.com" class="btn btn-solid btn-small">Email me</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        {{ content }}
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <p>&copy; 2026 Tarique Mackay</p>
+            <ul class="footer-links">
+                <li><a href="mailto:tariquemackay@gmail.com">Email</a></li>
+                <li><a href="https://www.linkedin.com/in/tarique-mackay-ab7104286" rel="me noopener">LinkedIn</a></li>
+                <li><a href="https://github.com/TKMaster27" rel="me noopener">GitHub</a></li>
+            </ul>
+        </div>
+    </footer>
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var button = document.getElementById('theme-toggle');
+            function sync() {
+                var dark = root.dataset.theme === 'dark';
+                button.setAttribute('aria-pressed', dark ? 'true' : 'false');
+                button.setAttribute('aria-label', dark ? 'Use the light theme' : 'Use the dark theme');
+            }
+            button.addEventListener('click', function () {
+                var dark = root.dataset.theme === 'dark';
+                if (dark) { delete root.dataset.theme; } else { root.dataset.theme = 'dark'; }
+                try { localStorage.setItem('theme', dark ? 'light' : 'dark'); } catch (e) {}
+                sync();
+            });
+            sync();
+        })();
+    </script>
+</body>
+
+</html>

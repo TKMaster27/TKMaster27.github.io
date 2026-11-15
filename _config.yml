@@ -1,0 +1,6 @@
+title: Tarique Mackay
+url: https://tariquemackay.com
+markdown: kramdown
+exclude:
+  - README.md
+  - .jekyll-cache

@@ -1,0 +1,18 @@
+<svg class="flow" viewBox="0 0 560 380" role="img" aria-label="{{ include.label }}">
+    <g class="flow-lines">
+        <path d="M150 70 C200 70 190 190 228 190"/><path d="M150 190 H228"/><path d="M150 310 C200 310 190 190 228 190"/>
+        <path d="M332 190 C372 190 362 70 410 70"/><path d="M332 190 H410"/><path d="M332 190 C372 190 362 310 410 310"/>
+    </g>
+    <g class="flow-node">
+        <rect x="8" y="42" width="142" height="56" rx="12"/><text x="79" y="66"><tspan x="79">{{ include.in1a }}</tspan><tspan x="79" dy="18">{{ include.in1b }}</tspan></text>
+        <rect x="8" y="162" width="142" height="56" rx="12"/><text x="79" y="186"><tspan x="79">{{ include.in2a }}</tspan><tspan x="79" dy="18">{{ include.in2b }}</tspan></text>
+        <rect x="8" y="282" width="142" height="56" rx="12"/><text x="79" y="306"><tspan x="79">{{ include.in3a }}</tspan><tspan x="79" dy="18">{{ include.in3b }}</tspan></text>
+        <rect x="410" y="42" width="142" height="56" rx="12"/><text x="481" y="66"><tspan x="481">{{ include.out1a }}</tspan><tspan x="481" dy="18">{{ include.out1b }}</tspan></text>
+        <rect x="410" y="162" width="142" height="56" rx="12"/><text x="481" y="186"><tspan x="481">{{ include.out2a }}</tspan><tspan x="481" dy="18">{{ include.out2b }}</tspan></text>
+        <rect x="410" y="282" width="142" height="56" rx="12"/><text x="481" y="306"><tspan x="481">{{ include.out3a }}</tspan><tspan x="481" dy="18">{{ include.out3b }}</tspan></text>
+    </g>
+    <g class="flow-core">
+        <rect x="228" y="132" width="104" height="116" rx="16"/>
+        <text x="280" y="176"><tspan x="280">{{ include.core1 }}</tspan><tspan x="280" dy="19">{{ include.core2 }}</tspan><tspan x="280" dy="19">{{ include.core3 }}</tspan></text>
+    </g>
+</svg>

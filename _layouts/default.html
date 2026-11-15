@@ -1,70 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
+---
+layout: base
+---
+<div class="wrap article-wrap">
+    <p class="article-back"><a href="/#work"><span class="arrow-back" aria-hidden="true"></span>All work</a></p>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ page.title }} - Tarique Mackay</title>
-    <meta name="description" content="{{ page.description }}">
-    <link rel="stylesheet" href="/styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    
-    <!-- MathJax for math equations -->
-    <script type="text/javascript" id="MathJax-script" async
-        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
-    </script>
-    <script>
-        window.MathJax = {
-            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
-        };
-    </script>
-</head>
+    <article class="markdown-content">
+        {{ content }}
+    </article>
 
-<body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="/" class="nav-brand">TM</a>
-            <ul class="nav-menu">
-                <li><a href="/#about">About</a></li>
-                <li><a href="/#projects">Projects</a></li>
-                <li><a href="/#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+    <p class="article-back article-back-end"><a href="/#work"><span class="arrow-back" aria-hidden="true"></span>Back to all work</a></p>
+</div>
 
-    <main class="container project-page">
-        <article class="markdown-content">
-            {{ content }}
-        </article>
-        
-        <div class="back-to-home">
-            <a href="/#projects" class="btn btn-primary">
-                <i class="fas fa-arrow-left"></i> Back to Projects
-            </a>
-        </div>
-    </main>
+<!-- MathJax for equations -->
+<script>
+    window.MathJax = {
+        tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+    };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-    <footer>
-        <p>&copy; 2026 Tarique Mackay. All rights reserved.</p>
-    </footer>
-    
-    <!-- Mermaid initialization script -->
-    <script type="module">
-        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-        mermaid.initialize({ startOnLoad: true, theme: 'default' });
-        
-        // Convert mermaid code blocks to diagrams
-        document.addEventListener('DOMContentLoaded', function() {
-            const mermaidBlocks = document.querySelectorAll('pre code.language-mermaid');
-            mermaidBlocks.forEach((block, index) => {
-                const pre = block.parentElement;
-                const mermaidDiv = document.createElement('div');
-                mermaidDiv.className = 'mermaid';
-                mermaidDiv.textContent = block.textContent;
-                pre.replaceWith(mermaidDiv);
-            });
+<!-- Mermaid: turn fenced mermaid code blocks into diagrams -->
+<script type="module">
+    const blocks = document.querySelectorAll('pre code.language-mermaid');
+    if (blocks.length) {
+        const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+        const dark = document.documentElement.dataset.theme === 'dark';
+        mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral' });
+        blocks.forEach((block) => {
+            const diagram = document.createElement('div');
+            diagram.className = 'mermaid';
+            diagram.textContent = block.textContent;
+            (block.closest('.highlighter-rouge') || block.parentElement).replaceWith(diagram);
         });
-    </script>
-</body>
-
-</html>
+        await mermaid.run({ querySelector: '.mermaid' });
+    }
+</script>

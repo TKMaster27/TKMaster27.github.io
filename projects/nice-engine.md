@@ -5,14 +5,6 @@ permalink: /projects/nice-chess-engine/
 description: A deep dive into building a UCI-compliant chess engine in C++ using Bitboards.
 ---
 
-<script type="text/javascript" id="MathJax-script" async
-  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
-</script>
-<script>
-  window.MathJax = {
-    tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
-  };
-</script>
 
 # NICE Chess Engine ♟️
 
@@ -22,11 +14,7 @@ The **Not Intelligent Chess Engine**, otherwise known as **NICE**, is a UCI ches
 
 NICE is live on Lichess for all to try, challenge, and test its strength. It is comparable to Stockfish Level 5, with an estimated Elo rating of **1500-1700**.
 
-<div style="text-align: center; margin: 2rem 0;">
-  <a href="https://lichess.org/@/NICE_BOT" style="display: inline-block; padding: 12px 24px; background: linear-gradient(45deg, #667eea, #764ba2); color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">
-    🎮 Play Against NICE on Lichess
-  </a>
-</div>
+<p class="cta"><a class="btn btn-solid" href="https://lichess.org/@/NICE_BOT" rel="noopener">Play against NICE on Lichess</a></p>
 
 ---
 
@@ -720,8 +708,4 @@ The NICE chess engine combines:
 
 Result: **~1700 Elo performance** comparable to Stockfish Level 5!
 
-<div style="text-align: center; margin: 3rem 0;">
-  <a href="https://lichess.org/@/NICE_BOT" style="display: inline-block; padding: 12px 24px; background: linear-gradient(45deg, #667eea, #764ba2); color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">
-    Challenge NICE on Lichess →
-  </a>
-</div> 
+<p class="cta"><a class="btn btn-solid" href="https://lichess.org/@/NICE_BOT" rel="noopener">Play against NICE on Lichess</a></p> 
