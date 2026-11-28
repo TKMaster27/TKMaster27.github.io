@@ -257,15 +257,34 @@ code {
     padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
+/* Two rows: the live page and its motion preview as a pair, then the three
+   options. */
 .cards {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 1.25rem;
+}
+
+.cards > .edition {
+    grid-column: span 2;
+}
+
+.cards > .edition:nth-child(-n + 2) {
+    grid-column: span 3;
 }
 
 @media (max-width: 72rem) {
     .cards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cards > .edition,
+    .cards > .edition:nth-child(-n + 2) {
+        grid-column: auto;
+    }
+
+    .cards > .edition:last-child {
+        grid-column: 1 / -1;
     }
 }
 

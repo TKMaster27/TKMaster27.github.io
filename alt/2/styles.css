@@ -1830,6 +1830,154 @@ a.btn-solid:hover {
     }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    /* Opening a project row plays its figure's story, short enough to repeat
+       (under a second): the instrument redraws what it shows. */
+
+    /* Flow: inputs, then the core, then the outputs. */
+    .entry[open] .flow-in li,
+    .entry[open] .flow-out li {
+        animation: fig-in-left 300ms var(--ease-out) backwards;
+    }
+
+    .entry[open] .flow-out li {
+        animation-name: fig-in-right;
+    }
+
+    .entry[open] .flow-in li:nth-child(2) { animation-delay: 40ms; }
+    .entry[open] .flow-in li:nth-child(3) { animation-delay: 80ms; }
+    .entry[open] .flow-core span { animation: fig-core 320ms var(--ease-out) 170ms backwards; }
+
+    /* Connectors belong to their stage: in-joins with the inputs, out-joins
+       with the outputs. */
+    .entry[open] .flow-in::after,
+    .entry[open] .flow-core::before {
+        animation: fig-fade 200ms ease-out 60ms backwards;
+    }
+
+    .entry[open] .flow-out::before,
+    .entry[open] .flow-core::after {
+        animation: fig-fade 200ms ease-out 300ms backwards;
+    }
+    .entry[open] .flow-out li:nth-child(1) { animation-delay: 300ms; }
+    .entry[open] .flow-out li:nth-child(2) { animation-delay: 340ms; }
+    .entry[open] .flow-out li:nth-child(3) { animation-delay: 380ms; }
+
+    /* Chart: after the lines draw, each reading is marked left to right. */
+    .entry[open] .chart-dots-base rect,
+    .entry[open] .chart-dots-main circle {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: fig-mark 260ms var(--ease-out) backwards;
+    }
+
+    .entry[open] .chart-dots-base rect:nth-child(1),
+    .entry[open] .chart-dots-main circle:nth-child(1) { animation-delay: 160ms; }
+    .entry[open] .chart-dots-base rect:nth-child(2),
+    .entry[open] .chart-dots-main circle:nth-child(2) { animation-delay: 280ms; }
+    .entry[open] .chart-dots-base rect:nth-child(3),
+    .entry[open] .chart-dots-main circle:nth-child(3) { animation-delay: 520ms; }
+
+    .entry[open] .chart-label-base,
+    .entry[open] .chart-label-main {
+        animation: fig-fade 240ms ease-out 560ms backwards;
+    }
+
+    /* Screenshot: drawn up into its frame. */
+    .entry[open] .shot img {
+        animation: fig-plate 420ms var(--ease-out) 60ms backwards;
+    }
+
+    /* Bitboard (cued by alt/2/story.js). */
+    .entry[open] .bitboard.is-cued .bb-light,
+    .entry[open] .bitboard.is-cued .bb-dark {
+        animation: fig-fade 180ms ease-out backwards;
+        animation-delay: var(--d, 0ms);
+    }
+
+    .entry[open] .bitboard.is-cued .bb-knight,
+    .entry[open] .bitboard.is-cued .bb-piece {
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+        animation: fig-drop 300ms var(--ease-out) 200ms backwards;
+    }
+
+    .entry[open] .bitboard.is-cued .bb-hit,
+    .entry[open] .bitboard.is-cued .bb-bit {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: fig-mark 240ms var(--ease-out) backwards;
+        animation-delay: var(--d, 0ms);
+    }
+
+    .entry[open] .bitboard.is-cued .bb-hex {
+        animation: fig-type 360ms steps(18, end) 700ms backwards;
+    }
+}
+
+@keyframes fig-in-left {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+}
+
+@keyframes fig-in-right {
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+}
+
+@keyframes fig-core {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+}
+
+@keyframes fig-mark {
+    from {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+}
+
+@keyframes fig-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes fig-drop {
+    from {
+        opacity: 0;
+        transform: translateY(-60%);
+    }
+}
+
+@keyframes fig-type {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes fig-plate {
+    from {
+        clip-path: inset(100% 0 0 0);
+        transform: translateY(4%);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+        transform: none;
+    }
+}
+
 @keyframes readout-scan {
     0% {
         transform: translateY(-100%);

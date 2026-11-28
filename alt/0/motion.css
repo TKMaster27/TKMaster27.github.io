@@ -1,0 +1,357 @@
+/* Preview of the live page with motion. Loaded after /styles.css and changes
+   nothing at rest except the hero name's markup and a teal full stop.
+   Thesis: the colour blocks are the stars. The name sets letter by letter and
+   its full stop lands last; the fact tiles pop in on a spring; each project's
+   pastel block opens from its centre and the diagram inside plays its own
+   short story. Everything moving sits behind prefers-reduced-motion, and the
+   hidden starting states only apply once the script has added .motion-ready. */
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* The live rule `.hero h1 span` styles the subtitle; undo it for the name. */
+.hero h1 .name,
+.hero h1 .name span {
+    display: inline-block;
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+}
+
+.hero h1 .name {
+    display: block;
+}
+
+/* Each word is a mask the letters rise through. The padding keeps the
+   descenders of q and y inside it. */
+.hero h1 .name .word {
+    overflow: clip;
+    padding: 0.06em 0.03em 0.16em;
+    margin: -0.06em -0.03em -0.16em;
+    vertical-align: top;
+}
+
+.hero h1 .name .dot {
+    color: var(--accent);
+    transform-origin: 50% 88%;
+}
+
+/* Set in the head when motion is allowed, so the dot and the tiles never
+   flash at rest before the deferred script starts their entrances. If the
+   script never arrives, a 1.5 s fallback in the head shows them anyway. */
+.motion-pending:not(.motion-ready) .hero h1 .dot,
+.motion-pending:not(.motion-ready) .hero .fact {
+    opacity: 0;
+}
+
+/* Colours change in one frame when the theme swaps. */
+.theme-swapping *,
+.theme-swapping *::before,
+.theme-swapping *::after {
+    transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* ---------- Hero: the one load sequence ---------- */
+
+    .hero h1 {
+        animation: none;
+    }
+
+    .hero h1 .ch {
+        transform-origin: 0 100%;
+        animation: ch-rise 950ms var(--ease-out) both;
+        animation-delay: calc(60ms + var(--i, 0) * 34ms);
+    }
+
+    .hero h1 .role {
+        animation: settle 800ms var(--ease-out) 560ms backwards;
+    }
+
+    .hero .lead {
+        animation-delay: 660ms;
+    }
+
+    .hero .actions {
+        animation-delay: 740ms;
+    }
+
+    /* The fact tiles are sprung from the script; the stylesheet's own
+       settle would fight it. */
+    .motion-ready .fact {
+        animation: none;
+    }
+
+    /* ---------- Project blocks open from their centre ---------- */
+
+    .motion-ready .visual {
+        clip-path: inset(8% 8% 8% 8% round 24px);
+        transition: clip-path 800ms var(--ease-out);
+    }
+
+    .motion-ready .visual > * {
+        transform: scale(1.05);
+        transition: transform 1000ms var(--ease-out);
+    }
+
+    .motion-ready .visual.is-in {
+        clip-path: inset(0 round 24px);
+    }
+
+    .motion-ready .visual.is-in > * {
+        transform: none;
+    }
+
+    /* Shared timing hook: the script writes --d (delay) on each piece. */
+    .motion-ready .visual [style*="--d"] {
+        transition-delay: var(--d);
+    }
+
+    /* Flow diagram: inputs slide in, their lines draw to the core, the core
+       springs up, then the outputs. */
+    .motion-ready .flow-node rect,
+    .motion-ready .flow-node text,
+    .motion-ready .flow-core rect,
+    .motion-ready .flow-core text {
+        transform-box: fill-box;
+        transform-origin: center;
+        opacity: 0;
+        transform: translateX(var(--dx, 0)) scale(0.92);
+        transition:
+            opacity 420ms ease-out,
+            transform 720ms var(--ease-out);
+    }
+
+    .motion-ready .flow-core rect,
+    .motion-ready .flow-core text {
+        transform: scale(0.6);
+        transition:
+            opacity 300ms ease-out,
+            transform 640ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .motion-ready .flow-lines path {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        transition: stroke-dashoffset 620ms cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .motion-ready .is-in .flow-node rect,
+    .motion-ready .is-in .flow-node text,
+    .motion-ready .is-in .flow-core rect,
+    .motion-ready .is-in .flow-core text {
+        opacity: 1;
+        transform: none;
+    }
+
+    .motion-ready .is-in .flow-lines path {
+        stroke-dashoffset: 0;
+    }
+
+    /* Chart: gridlines rule across, the baseline is wiped in, then the
+       AGCRN line draws and its points land left to right. */
+    .motion-ready .chart-grid line {
+        transform-box: fill-box;
+        transform-origin: left center;
+        transform: scaleX(0);
+        transition: transform 700ms var(--ease-out);
+    }
+
+    .motion-ready .chart-axis text,
+    .motion-ready .chart-title,
+    .motion-ready .chart-label-base,
+    .motion-ready .chart-label-main {
+        opacity: 0;
+        transition: opacity 500ms ease-out;
+    }
+
+    .motion-ready .chart-line-base {
+        clip-path: inset(0 100% 0 0);
+        transition: clip-path 900ms cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .motion-ready .chart-line-main {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        transition: stroke-dashoffset 1000ms cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .motion-ready .chart-dots-base circle,
+    .motion-ready .chart-dots-main circle {
+        transform-box: fill-box;
+        transform-origin: center;
+        transform: scale(0);
+        transition: transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .motion-ready .is-in .chart-grid line,
+    .motion-ready .is-in .chart-dots-base circle,
+    .motion-ready .is-in .chart-dots-main circle {
+        transform: none;
+    }
+
+    .motion-ready .is-in .chart-axis text,
+    .motion-ready .is-in .chart-title,
+    .motion-ready .is-in .chart-label-base,
+    .motion-ready .is-in .chart-label-main {
+        opacity: 1;
+    }
+
+    .motion-ready .is-in .chart-line-base {
+        clip-path: inset(0 0 0 0);
+    }
+
+    .motion-ready .is-in .chart-line-main {
+        stroke-dashoffset: 0;
+    }
+
+    /* Bitboard: the board fills in along its diagonals, the knight lands,
+       its eight squares light clockwise, then the number they make types out. */
+    .motion-ready .bb-light,
+    .motion-ready .bb-dark,
+    .motion-ready .bb-axis {
+        transform-box: fill-box;
+        transform-origin: center;
+        opacity: 0;
+        transform: scale(0.4);
+        transition:
+            opacity 360ms ease-out,
+            transform 520ms var(--ease-out);
+    }
+
+    .motion-ready .bb-knight,
+    .motion-ready .bb-piece {
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+        opacity: 0;
+        transform: translateY(-140%);
+        transition:
+            opacity 160ms ease-out,
+            transform 620ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .motion-ready .bb-hit,
+    .motion-ready .bb-bit {
+        transform-box: fill-box;
+        transform-origin: center;
+        transform: scale(0);
+        transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .motion-ready .bb-hex {
+        clip-path: inset(0 100% 0 0);
+        transition: clip-path 640ms steps(18, end);
+    }
+
+    .motion-ready .is-in .bb-light,
+    .motion-ready .is-in .bb-dark,
+    .motion-ready .is-in .bb-axis,
+    .motion-ready .is-in .bb-knight,
+    .motion-ready .is-in .bb-piece {
+        opacity: 1;
+        transform: none;
+    }
+
+    .motion-ready .is-in .bb-hit,
+    .motion-ready .is-in .bb-bit {
+        transform: none;
+    }
+
+    .motion-ready .is-in .bb-hex {
+        clip-path: inset(0 0 0 0);
+    }
+
+    /* Screenshot: the picture is pulled up into its frame. */
+    .motion-ready .visual-photo img {
+        clip-path: inset(100% 0 0 0 round 12px);
+        transform: scale(1.18);
+        transition:
+            clip-path 900ms var(--ease-out),
+            transform 1200ms var(--ease-out);
+    }
+
+    .motion-ready .visual-photo.is-in img {
+        clip-path: inset(0 0 0 0 round 12px);
+        transform: none;
+    }
+
+    .motion-ready .visual-photo.is-done img {
+        transition: transform 300ms var(--ease-out);
+    }
+
+    .motion-ready .visual-photo.is-done a:hover img {
+        transform: scale(1.025);
+    }
+
+    /* ---------- Projects stack like a deck (desktop, set by the script) ----------
+       --arrive runs 0 to 1 as a project slides up into place; --cover runs 0
+       to 1 as the next one slides over it. The arriving card's top corners
+       straighten as it lands; the covered card shrinks back and shades. */
+    .stacking .project {
+        position: sticky;
+        top: 0;
+        background: var(--bg);
+        transform-origin: 50% 0;
+        transform: scale(calc(1 - var(--cover, 0) * 0.06));
+        border-radius:
+            calc((1 - var(--arrive, 1)) * 40px) calc((1 - var(--arrive, 1)) * 40px)
+            calc(var(--cover, 0) * 40px) calc(var(--cover, 0) * 40px);
+    }
+
+    .stacking .project:nth-of-type(even) {
+        background: var(--surface);
+    }
+
+    .stacking .project::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: #000;
+        opacity: calc(var(--cover, 0) * 0.08);
+        pointer-events: none;
+    }
+
+    :root[data-theme="dark"] .stacking .project::after {
+        opacity: calc(var(--cover, 0) * 0.28);
+    }
+
+    /* Sections after the deck must paint over the last pinned card. */
+    .stacking main > section:not(.project) {
+        position: relative;
+    }
+}
+
+@keyframes ch-rise {
+    from {
+        transform: translateY(112%) rotate(7deg);
+    }
+}
+
+@media print {
+    .motion-ready .visual,
+    .motion-ready .visual *,
+    .motion-ready .visual-photo img {
+        clip-path: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        stroke-dashoffset: 0 !important;
+    }
+}

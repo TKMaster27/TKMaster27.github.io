@@ -1219,6 +1219,190 @@ a {
     }
 }
 
+/* ---------- Figure stories and the band deck (alt/3/story.js) ----------
+   Swiss timing: expo-out, no overshoot, hard wipes from the left. Starting
+   states apply only under .story-ready, which the script adds and removes. */
+
+@media (prefers-reduced-motion: no-preference) {
+    .story-ready .band-visual {
+        clip-path: inset(0 100% 0 0);
+        transition: clip-path 560ms var(--ease-out);
+    }
+
+    .story-ready .band-visual.is-in {
+        clip-path: inset(0 0 0 0);
+    }
+
+    .story-ready .band-visual [style*="--d"] {
+        transition-delay: var(--d);
+    }
+
+    /* Flow */
+    .story-ready .flow-node > *,
+    .story-ready .flow-core > * {
+        opacity: 0;
+        transform: translateX(var(--dx, 0));
+        transition:
+            opacity 360ms ease-out,
+            transform 560ms var(--ease-out);
+    }
+
+    .story-ready .flow-core > * {
+        transform: translateY(10px);
+    }
+
+    .story-ready .flow-lines path {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        transition: stroke-dashoffset 460ms cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .story-ready .is-in .flow-node > *,
+    .story-ready .is-in .flow-core > * {
+        opacity: 1;
+        transform: none;
+    }
+
+    .story-ready .is-in .flow-lines path {
+        stroke-dashoffset: 0;
+    }
+
+    /* Chart */
+    .story-ready .chart-grid line {
+        transform-box: fill-box;
+        transform-origin: left center;
+        transform: scaleX(0);
+        transition: transform 560ms var(--ease-out);
+    }
+
+    .story-ready .chart-title,
+    .story-ready .chart-axis text,
+    .story-ready .chart-label-base,
+    .story-ready .chart-callout {
+        opacity: 0;
+        transition: opacity 360ms ease-out;
+    }
+
+    .story-ready .chart-line-base {
+        clip-path: inset(0 100% 0 0);
+        transition: clip-path 760ms linear;
+    }
+
+    .story-ready .chart-line-main {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        transition: stroke-dashoffset 650ms linear;
+    }
+
+    .story-ready .chart-dots-base rect,
+    .story-ready .chart-dots-main rect {
+        transform-box: fill-box;
+        transform-origin: center;
+        transform: scale(0);
+        transition: transform 360ms var(--ease-out);
+    }
+
+    .story-ready .is-in .chart-grid line,
+    .story-ready .is-in .chart-dots-base rect,
+    .story-ready .is-in .chart-dots-main rect {
+        transform: none;
+    }
+
+    .story-ready .is-in .chart-title,
+    .story-ready .is-in .chart-axis text,
+    .story-ready .is-in .chart-label-base,
+    .story-ready .is-in .chart-callout {
+        opacity: 1;
+    }
+
+    .story-ready .is-in .chart-line-base {
+        clip-path: inset(0 0 0 0);
+    }
+
+    .story-ready .is-in .chart-line-main {
+        stroke-dashoffset: 0;
+    }
+
+    /* Bitboard */
+    .story-ready .bb-light,
+    .story-ready .bb-dark,
+    .story-ready .bb-axis {
+        opacity: 0;
+        transition: opacity 240ms ease-out;
+    }
+
+    .story-ready .bb-knight,
+    .story-ready .bb-piece {
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+        opacity: 0;
+        transform: translateY(-100%);
+        transition:
+            opacity 140ms ease-out,
+            transform 480ms var(--ease-out);
+    }
+
+    .story-ready .bb-hit,
+    .story-ready .bb-bit {
+        transform-box: fill-box;
+        transform-origin: center;
+        transform: scale(0);
+        transition: transform 320ms var(--ease-out);
+    }
+
+    .story-ready .bb-hex {
+        clip-path: inset(0 100% 0 0);
+        transition: clip-path 400ms steps(18, end);
+    }
+
+    .story-ready .is-in .bb-light,
+    .story-ready .is-in .bb-dark,
+    .story-ready .is-in .bb-axis,
+    .story-ready .is-in .bb-knight,
+    .story-ready .is-in .bb-piece {
+        opacity: 1;
+        transform: none;
+    }
+
+    .story-ready .is-in .bb-hit,
+    .story-ready .is-in .bb-bit {
+        transform: none;
+    }
+
+    .story-ready .is-in .bb-hex {
+        clip-path: inset(0 0 0 0);
+    }
+
+    /* Screenshot: it slides in behind the frame's own wipe. */
+    .story-ready .band-photo img {
+        transform: translateX(-6%) scale(1.08);
+        transition: transform 900ms var(--ease-out);
+    }
+
+    .story-ready .band-photo.is-in img {
+        transform: none;
+    }
+
+    /* The deck: each band pins by its own height (--h), and the next is
+       pasted flat over it, the way posters go up on a wall. Nothing recedes
+       or moves; the covered band only fades toward the paper (or the ink, in
+       the dark theme), and the arriving band's own top rule is the edge. */
+    .deck .band {
+        position: sticky;
+        top: min(0px, calc(100svh - var(--h, 100svh)));
+        background: var(--bg);
+    }
+
+    .deck .band::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--bg);
+        opacity: calc(var(--cover, 0) * 0.6);
+        pointer-events: none;
+    }
+}
+
 .hero-cols {
     display: none;
 }

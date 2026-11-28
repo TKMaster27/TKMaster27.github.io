@@ -1385,25 +1385,110 @@ figcaption code {
         transform: none;
     }
 
+    /* Fig. 3 tells its result in order: the rules are drawn, the dotted
+       baseline is set, then the AGCRN line is inked over it and each reading
+       lands left to right as the line reaches it. Labels come last. */
+    .js .chart .chart-grid line {
+        transform-box: fill-box;
+        transform-origin: left center;
+        transform: scaleX(0);
+        transition: transform 700ms var(--ease);
+    }
+
+    .js .chart .chart-grid line:nth-child(2) { transition-delay: 40ms; }
+    .js .chart .chart-grid line:nth-child(3) { transition-delay: 80ms; }
+    .js .chart .chart-grid line:nth-child(4) { transition-delay: 120ms; }
+
+    .js .chart .chart-line-base {
+        clip-path: inset(0 100% 0 0);
+        transition: clip-path 600ms linear 150ms;
+    }
+
     .js .chart .chart-line-main {
         stroke-dasharray: 1;
         stroke-dashoffset: 1;
-        transition: stroke-dashoffset 1400ms var(--ease) 200ms;
+        transition: stroke-dashoffset 700ms linear 450ms;
     }
 
-    .js .chart .chart-dots-main,
+    .js .chart .chart-dots-base circle,
+    .js .chart .chart-dots-main circle {
+        transform-box: fill-box;
+        transform-origin: center;
+        transform: scale(0.3);
+        opacity: 0;
+        transition:
+            transform 420ms var(--ease),
+            opacity 200ms ease-out;
+    }
+
+    .js .chart .chart-dots-base circle:nth-child(1) { transition-delay: 150ms; }
+    .js .chart .chart-dots-base circle:nth-child(2) { transition-delay: 350ms; }
+    .js .chart .chart-dots-base circle:nth-child(3) { transition-delay: 750ms; }
+    .js .chart .chart-dots-main circle:nth-child(1) { transition-delay: 450ms; }
+    .js .chart .chart-dots-main circle:nth-child(2) { transition-delay: 690ms; }
+    .js .chart .chart-dots-main circle:nth-child(3) { transition-delay: 1150ms; }
+
+    .js .chart .chart-label-base,
     .js .chart .chart-label-main {
         opacity: 0;
-        transition: opacity 500ms ease 900ms;
+        transition: opacity 300ms ease-out 1000ms;
+    }
+
+    .js .chart .chart-label-main {
+        transition-delay: 1150ms;
+    }
+
+    .js .chart.is-drawn .chart-grid line,
+    .js .chart.is-drawn .chart-dots-base circle,
+    .js .chart.is-drawn .chart-dots-main circle {
+        transform: none;
+        opacity: 1;
+    }
+
+    .js .chart.is-drawn .chart-line-base {
+        clip-path: inset(0 0 0 0);
     }
 
     .js .chart.is-drawn .chart-line-main {
         stroke-dashoffset: 0;
     }
 
-    .js .chart.is-drawn .chart-dots-main,
+    .js .chart.is-drawn .chart-label-base,
     .js .chart.is-drawn .chart-label-main {
         opacity: 1;
+    }
+
+    /* Fig. 2, the plate, is pulled up into its frame. `translate` is kept
+       apart from the hover's `transform`, so the two never fight. */
+    .js .entry .plate img {
+        clip-path: inset(100% 0 0 0);
+        translate: 0 6%;
+        transition:
+            clip-path 900ms var(--ease),
+            translate 1100ms var(--ease),
+            transform 700ms var(--ease);
+    }
+
+    .js .entry.is-drawn .plate img {
+        clip-path: inset(0 0 0 0);
+        translate: 0 0;
+    }
+
+    /* A hairline in the accent runs across the top of the window as you read.
+       CSS only: browsers without scroll timelines simply don't show it. */
+    @supports (animation-timeline: scroll()) {
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 10;
+            height: 2px;
+            background: var(--accent);
+            transform-origin: 0 50%;
+            pointer-events: none;
+            animation: read-progress linear both;
+            animation-timeline: scroll(root block);
+        }
     }
 }
 
@@ -1438,6 +1523,16 @@ figcaption code {
 
     to {
         transform: none;
+    }
+}
+
+@keyframes read-progress {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
     }
 }
 
@@ -1502,9 +1597,23 @@ figcaption code {
         stroke-dashoffset: 0 !important;
     }
 
-    .js .chart .chart-dots-main,
+    .js .chart .chart-grid line,
+    .js .chart .chart-dots-base circle,
+    .js .chart .chart-dots-main circle,
+    .js .chart .chart-label-base,
     .js .chart .chart-label-main {
         opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .js .chart .chart-line-base,
+    .js .entry .plate img {
+        clip-path: none !important;
+        translate: none !important;
+    }
+
+    body::after {
+        display: none;
     }
 
     .js .flow-join,

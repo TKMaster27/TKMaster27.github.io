@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-11-28T21:51:05.671Z",
         "reason": "Claude verified: the only hit is the hover state, var(--on-accent) #09131a on #7ad5ff (about 11:1); detector assumed white text"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "_layouts/alt-0.html"
+        ],
+        "createdAt": "2026-11-28T22:44:45.137Z",
+        "reason": "Claude verified: hover text #094d4f sits on the cream page #fbf7ee (about 9:1); detector assumed a black background. Same hit exists on the live base.html"
       }
     ]
   }
