@@ -1,0 +1,28 @@
+{%- comment -%}
+A knight on d4 and the eight squares it attacks. Squares are "row-col" from the top left (a8 is 0-0).
+{%- endcomment -%}
+{%- assign hits = "2-2,2-4,3-1,3-5,5-1,5-5,6-2,6-4" | split: "," -%}
+{%- assign files = "a,b,c,d,e,f,g,h" | split: "," -%}
+<svg class="bitboard" data-draw viewBox="0 0 440 478" role="img" aria-label="A chessboard with a knight on d4. The eight squares it attacks are marked with a 1, the set bits of one 64-bit number.">
+    {%- for row in (0..7) -%}
+    {%- for col in (0..7) -%}
+    {%- assign key = row | append: "-" | append: col -%}
+    {%- assign x = col | times: 50 | plus: 30 -%}
+    {%- assign y = row | times: 50 | plus: 10 -%}
+    {%- assign parity = row | plus: col | modulo: 2 -%}
+    {%- if key == "4-3" -%}
+    <rect class="bb-knight" x="{{ x }}" y="{{ y }}" width="50" height="50"/><text class="bb-piece" x="{{ x | plus: 25 }}" y="{{ y | plus: 35 }}">N</text>
+    {%- elsif hits contains key -%}
+    <rect class="bb-hit" x="{{ x }}" y="{{ y }}" width="50" height="50"/><text class="bb-bit" x="{{ x | plus: 25 }}" y="{{ y | plus: 32 }}">1</text>
+    {%- elsif parity == 1 -%}
+    <rect class="bb-dark" x="{{ x }}" y="{{ y }}" width="50" height="50"/>
+    {%- endif -%}
+    {%- endfor -%}
+    <text class="bb-axis" x="14" y="{{ row | times: 50 | plus: 40 }}">{{ 8 | minus: row }}</text>
+    {%- endfor -%}
+    <rect class="bb-frame" x="30" y="10" width="400" height="400"/>
+    {%- for file in files -%}
+    <text class="bb-axis" x="{{ forloop.index0 | times: 50 | plus: 55 }}" y="430">{{ file }}</text>
+    {%- endfor -%}
+    <text class="bb-hex" x="230" y="466">0x0000142200221400</text>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "_layouts/alt-2.html"
+        ],
+        "createdAt": "2026-11-28T21:51:05.671Z",
+        "reason": "Claude verified: the only hit is the hover state, var(--on-accent) #09131a on #7ad5ff (about 11:1); detector assumed white text"
+      }
+    ]
+  }
+}

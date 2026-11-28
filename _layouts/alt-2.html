@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% assign page_title = page.full_title | default: page.title | default: "Tarique Mackay" %}
+    {% assign page_description = page.description | default: "Tarique Mackay is a software developer in Cape Town." %}
+    {% assign canonical = "https://tariquemackay.com" | append: page.url %}
+    <title>{{ page_title }}</title>
+    <meta name="description" content="{{ page_description }}">
+    <meta name="author" content="Tarique Mackay">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="{{ canonical }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tarique Mackay">
+    <meta property="og:title" content="{{ page_title }}">
+    <meta property="og:description" content="{{ page_description }}">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:image" content="https://tariquemackay.com/assets/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tarique Mackay, software developer. Winner of the ET-GEO Hackathon 2026.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tariquemackay.com/assets/og.png">
+
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#14171c">
+    <script>
+        // Dark is the default. A saved choice, or ?theme=light in the URL, switches to light before first paint.
+        (function () {
+            var theme = null;
+            try { theme = localStorage.getItem('alt-2-theme'); } catch (e) {}
+            var match = /[?&]theme=(light|dark)\b/.exec(location.search);
+            if (match) theme = match[1];
+            if (theme === 'light') {
+                document.documentElement.dataset.theme = 'light';
+                document.querySelector('meta[name="theme-color"]').content = '#f3f4f5';
+            }
+        })();
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <link rel="preload" href="/assets/fonts/alt-2/ibm-plex-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/alt-2/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/alt/2/styles.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a href="/alt/2/" class="brand">Tarique Mackay</a>
+            <nav aria-label="Primary" class="site-nav">
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="/resume/">Résumé</a></li>
+                </ul>
+            </nav>
+            <div class="header-tools">
+                <button type="button" class="theme-switch" id="theme-switch" aria-label="Use the light theme">
+                    <span class="theme-option" data-option="dark" aria-hidden="true">Dark</span>
+                    <span class="theme-option" data-option="light" aria-hidden="true">Light</span>
+                </button>
+                <a href="mailto:tariquemackay@gmail.com" class="btn btn-solid btn-small">Email me</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        {{ content }}
+    </main>
+
+    <footer class="site-footer">
+        <div class="shell footer-inner">
+            <p>&copy; 2026 Tarique Mackay</p>
+            <ul>
+                <li><a href="mailto:tariquemackay@gmail.com">Email</a></li>
+                <li><a href="https://www.linkedin.com/in/tarique-mackay-ab7104286" rel="me noopener">LinkedIn</a></li>
+                <li><a href="https://github.com/TKMaster27" rel="me noopener">GitHub</a></li>
+                <li><a href="/resume/">Résumé</a></li>
+                <li><a href="/alt/">All layouts</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var button = document.getElementById('theme-switch');
+            var themeColor = document.querySelector('meta[name="theme-color"]');
+            function sync() {
+                var light = root.dataset.theme === 'light';
+                button.setAttribute('aria-label', light ? 'Use the dark theme' : 'Use the light theme');
+                themeColor.content = light ? '#f3f4f5' : '#14171c';
+            }
+            var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+            // A view transition applies the change a frame later, so a second quick
+            // click must flip the pending theme, not the one still on screen.
+            var pending = null;
+            button.addEventListener('click', function () {
+                var current = pending || (root.dataset.theme === 'light' ? 'light' : 'dark');
+                var next = current === 'light' ? 'dark' : 'light';
+                pending = next;
+                function apply() {
+                    root.classList.add('theme-swapping');
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () { root.classList.remove('theme-swapping'); });
+                    });
+                    if (next === 'dark') { delete root.dataset.theme; } else { root.dataset.theme = 'light'; }
+                    if (pending === next) pending = null;
+                    try { localStorage.setItem('alt-2-theme', next); } catch (e) {}
+                    sync();
+                }
+                if (!document.startViewTransition || still.matches) { apply(); return; }
+                // A steady left-to-right scan, like a plotter redrawing the sheet.
+                document.startViewTransition(apply).ready.then(function () {
+                    root.animate(
+                        { clipPath: ['inset(0 100% 0 0)', 'inset(0 0 0 0)'] },
+                        { duration: 460, easing: 'cubic-bezier(0.45, 0, 0.55, 1)', pseudoElement: '::view-transition-new(root)' }
+                    );
+                }, function () {});
+            });
+            sync();
+
+            var closedBeforePrint = null;
+            window.addEventListener('beforeprint', function () {
+                if (!closedBeforePrint) {
+                    closedBeforePrint = [];
+                    var entries = document.querySelectorAll('details.entry');
+                    for (var i = 0; i < entries.length; i++) {
+                        if (!entries[i].open) {
+                            closedBeforePrint.push(entries[i]);
+                            entries[i].open = true;
+                        }
+                    }
+                }
+            });
+            window.addEventListener('afterprint', function () {
+                if (closedBeforePrint) {
+                    for (var i = 0; i < closedBeforePrint.length; i++) {
+                        closedBeforePrint[i].open = false;
+                    }
+                    closedBeforePrint = null;
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>
+

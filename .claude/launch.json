@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "alt-preview",
+      "runtimeExecutable": "jekyll",
+      "runtimeArgs": ["serve", "-d", "/tmp/tarique-alt-preview", "--port", "4000", "--livereload"],
+      "port": 4000
+    }
+  ]
+}

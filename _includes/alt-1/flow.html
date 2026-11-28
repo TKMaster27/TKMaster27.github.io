@@ -1,0 +1,19 @@
+<div class="flow" role="img" aria-label="{{ include.label }}" data-draw>
+    <ul class="flow-col">
+        <li>{{ include.in1 }}</li>
+        <li>{{ include.in2 }}</li>
+        <li>{{ include.in3 }}</li>
+    </ul>
+    <svg class="flow-join flow-join-in" viewBox="0 0 40 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 20 C24 20 16 60 40 60"/><path d="M0 60 H40"/><path d="M0 100 C24 100 16 60 40 60"/>
+    </svg>
+    <p class="flow-core">{{ include.core }}</p>
+    <svg class="flow-join flow-join-out" viewBox="0 0 40 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 60 C24 60 16 20 40 20"/><path d="M0 60 H40"/><path d="M0 60 C24 60 16 100 40 100"/>
+    </svg>
+    <ul class="flow-col">
+        <li>{{ include.out1 }}</li>
+        <li>{{ include.out2 }}</li>
+        <li>{{ include.out3 }}</li>
+    </ul>
+</div>

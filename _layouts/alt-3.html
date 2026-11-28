@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% assign site_name = "Tarique Mackay" %}
+    {% assign page_title = page.full_title | default: page.title | default: site_name %}
+    {% assign page_description = page.description | default: "Tarique Mackay is a software developer in Cape Town. Computer Science Honours at UCT, winner of the ET-GEO Hackathon 2026, and an intern at TerraClim." %}
+    {% assign page_url = page.url | replace: "index.html", "" | prepend: "https://tariquemackay.com" %}
+    <title>{{ page_title }}</title>
+    <meta name="description" content="{{ page_description }}">
+    <meta name="author" content="Tarique Mackay">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="{{ page_url }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site_name }}">
+    <meta property="og:url" content="{{ page_url }}">
+    <meta property="og:title" content="{{ page_title }}">
+    <meta property="og:description" content="{{ page_description }}">
+    <meta property="og:image" content="https://tariquemackay.com/assets/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tarique Mackay, software developer. Winner of the ET-GEO Hackathon 2026.">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f03a17">
+    <script>
+        // A saved choice wins. Without one, the stylesheet follows the system setting.
+        try {
+            var saved = localStorage.getItem('theme');
+            if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+        } catch (e) {}
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <link rel="preload" href="/assets/fonts/alt-3/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/alt/3/styles.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a href="/alt/3/" class="brand">Tarique Mackay</a>
+            <nav aria-label="Primary">
+                <ul class="nav">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#work">Work</a></li>
+                    <li><a href="/resume/">Résumé</a></li>
+                </ul>
+            </nav>
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Use the dark theme">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+                <span id="theme-toggle-text">Dark</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main">
+        {{ content }}
+    </main>
+
+    <footer class="site-footer field-inv">
+        <div class="wrap footer-inner">
+            <p>&copy; 2026 Tarique Mackay, Cape Town</p>
+            <ul class="footer-links">
+                <li><a href="mailto:tariquemackay@gmail.com">Email</a></li>
+                <li><a href="https://www.linkedin.com/in/tarique-mackay-ab7104286" rel="me noopener">LinkedIn</a></li>
+                <li><a href="https://github.com/TKMaster27" rel="me noopener">GitHub</a></li>
+                <li><a href="/resume/">Résumé</a></li>
+                <li><a href="/alt/">All layouts</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var button = document.getElementById('theme-toggle');
+            var text = document.getElementById('theme-toggle-text');
+            var system = window.matchMedia('(prefers-color-scheme: dark)');
+            function isDark() {
+                return root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
+            }
+            function sync() {
+                var dark = isDark();
+                button.setAttribute('aria-label', dark ? 'Use the light theme' : 'Use the dark theme');
+                text.textContent = dark ? 'Light' : 'Dark';
+            }
+            var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+            // One clip-path polygon traces the bottom edge of twelve columns. Each
+            // column falls on its own eased clock, 4% of the run after its neighbour.
+            function columns(t) {
+                var n = 12, lag = 0.04, span = 1 - lag * (n - 1), pts = ['0% 0%'];
+                for (var i = 0; i < n; i++) {
+                    var p = Math.min(1, Math.max(0, (t - i * lag) / span));
+                    var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+                    var h = (e * 100).toFixed(2) + '%';
+                    pts.push((i * 100 / n).toFixed(4) + '% ' + h, ((i + 1) * 100 / n).toFixed(4) + '% ' + h);
+                }
+                pts.push('100% 0%');
+                return 'polygon(' + pts.join(', ') + ')';
+            }
+            var frames = [];
+            for (var f = 0; f <= 40; f++) frames.push({ clipPath: columns(f / 40) });
+
+            // A view transition applies the change a frame later, so a second quick
+            // click must flip the pending theme, not the one still on screen.
+            var pending = null;
+            button.addEventListener('click', function () {
+                var current = pending || (isDark() ? 'dark' : 'light');
+                var next = current === 'dark' ? 'light' : 'dark';
+                pending = next;
+                function apply() {
+                    root.classList.add('theme-swapping');
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () { root.classList.remove('theme-swapping'); });
+                    });
+                    root.dataset.theme = next;
+                    if (pending === next) pending = null;
+                    try { localStorage.setItem('theme', next); } catch (e) {}
+                    sync();
+                }
+                if (!document.startViewTransition || still.matches) { apply(); return; }
+                document.startViewTransition(apply).ready.then(function () {
+                    root.animate(frames, { duration: 560, easing: 'linear', pseudoElement: '::view-transition-new(root)' });
+                }, function () {});
+            });
+            if (system.addEventListener) system.addEventListener('change', sync);
+            sync();
+        })();
+    </script>
+</body>
+
+</html>
